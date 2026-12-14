@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-ui: "Cairo", system-ui, -apple-system, sans-serif;
+    --font-calligraphy: "Amiri", "Cairo", serif;
+  }
+
+  html {
+    direction: rtl;
+    font-family: var(--font-ui);
+    background-color: #f6faf4;
+    color: #023f26;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #f6faf4;
+    background-image:
+      radial-gradient(circle at 15% 15%, rgba(211, 235, 201, 0.45) 0%, transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(246, 217, 138, 0.25) 0%, transparent 45%);
+  }
+}
+
+.font-ui {
+  font-family: var(--font-ui);
+}
+
+.font-calligraphy {
+  font-family: var(--font-calligraphy);
+}
+
+@keyframes floatLeaf {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) rotate(0deg) scale(0.9);
+  }
+  18% {
+    opacity: 0.85;
+  }
+  82% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(22px, 120px, 0) rotate(36deg) scale(1);
+  }
+}
+
+@keyframes goldSparkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.75) rotate(0deg);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15) rotate(18deg);
+  }
+}
+
+.animate-float-leaf {
+  animation: floatLeaf 5.5s ease-in-out infinite;
+}
+
+.animate-gold-sparkle {
+  animation: goldSparkle 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-leaf,
+  .animate-gold-sparkle {
+    animation: none;
+  }
+}
